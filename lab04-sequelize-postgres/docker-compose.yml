@@ -1,0 +1,9 @@
+services:
+  db:
+    image: postgres
+    container_name: pg-courses
+    environment:
+      POSTGRES_PASSWORD: courses123
+      POSTGRES_DB: node_courses
+    ports:
+      - "5432:5432"

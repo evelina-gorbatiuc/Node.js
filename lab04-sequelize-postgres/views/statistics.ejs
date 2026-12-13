@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+
+<h1>Статистика</h1>
+
+<p><b>Всего преподавателей:</b> <%= totalTeachers %></p>
+<p><b>Всего курсов:</b> <%= totalCourses %></p>
+
+<% if (top) { %>
+    <p><b>Больше всего курсов у:</b> <%= top.name %> (<%= top.coursesCount %>)</p>
+<% } else { %>
+    <p><b>Больше всего курсов у:</b> нет данных</p>
+<% } %>
+
+<h2>Курсы по семестрам</h2>
+<% if (bySemester.length === 0) { %>
+    <p class="empty">Нет данных</p>
+<% } else { %>
+    <table>
+        <thead>
+            <tr>
+                <th>Семестр</th>
+                <th>Количество курсов</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% bySemester.forEach(row => { %>
+                <tr>
+                    <td><%= row.semester %></td>
+                    <td><%= row.count %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+<% } %>
+
+<h2>Курсы по преподавателям</h2>
+<% if (byTeacher.length === 0) { %>
+    <p class="empty">Нет данных</p>
+<% } else { %>
+    <table>
+        <thead>
+            <tr>
+                <th>Преподаватель</th>
+                <th>Количество курсов</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% byTeacher.forEach(row => { %>
+                <tr>
+                    <td><%= row.name %></td>
+                    <td><%= row.coursesCount %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+<% } %>
+
+<%- include('partials/footer') %>

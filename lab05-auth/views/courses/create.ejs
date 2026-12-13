@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+
+<h1>Добавить курс</h1>
+
+<% if (errors.length > 0) { %>
+    <div class="errors">
+        <ul>
+            <% errors.forEach(error => { %>
+                <li><%= error %></li>
+            <% }) %>
+        </ul>
+    </div>
+<% } %>
+
+<form action="/courses" method="POST">
+    <label for="title">Название дисциплины</label>
+    <input type="text" id="title" name="title" value="<%= course.title || '' %>">
+
+    <label for="teacherId">Преподаватель</label>
+    <select id="teacherId" name="teacherId">
+        <option value="">Выберите преподавателя</option>
+        <% teachers.forEach(teacher => { %>
+            <option value="<%= teacher.id %>" <%= String(course.teacherId) === String(teacher.id) ? 'selected' : '' %>>
+                <%= teacher.name %>
+            </option>
+        <% }) %>
+    </select>
+
+    <label for="credits">Количество кредитов</label>
+    <input type="number" id="credits" name="credits" value="<%= course.credits || '' %>">
+
+    <label for="semester">Семестр</label>
+    <input type="number" id="semester" name="semester" value="<%= course.semester || '' %>">
+
+    <label for="description">Описание</label>
+    <textarea id="description" name="description" rows="4"><%= course.description || '' %></textarea>
+
+    <button type="submit" class="btn">Сохранить</button>
+    <a href="/courses" class="btn">Отмена</a>
+</form>
+
+<%- include('../partials/footer') %>

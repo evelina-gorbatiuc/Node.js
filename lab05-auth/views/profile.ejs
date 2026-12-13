@@ -1,0 +1,32 @@
+
+<%- include('./partials/header') %>
+
+<div class="container">
+    <h1>Мой профиль</h1>
+
+    <div class="profile-card">
+        <p><strong>Имя:</strong> <%= user.name %></p>
+
+        <p><strong>Email:</strong> <%= user.email %></p>
+
+        <p><strong>Роль:</strong> <%= user.role %></p>
+
+        <p>
+            <strong>Дата регистрации:</strong>
+            <%= user.createdAt ? new Date(user.createdAt).toLocaleString('ru-RU') : '-' %>
+        </p>
+
+        <p>
+            <strong>Последний вход:</strong>
+            <%= user.lastLogin ? new Date(user.lastLogin).toLocaleString('ru-RU') : 'Ещё не входил' %>
+        </p>
+    </div>
+
+    <a href="/courses">Вернуться к курсам</a>
+
+    <form action="/logout" method="POST">
+        <button type="submit">Выйти из аккаунта</button>
+    </form>
+</div>
+
+<%- include('./partials/footer') %>

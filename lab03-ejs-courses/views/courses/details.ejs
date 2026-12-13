@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+
+<h1><%= course.title %></h1>
+<p><b>Преподаватель:</b> <%= course.teacher %></p>
+<p><b>Кредиты:</b> <%= course.credits %></p>
+<p><b>Семестр:</b> <%= course.semester %></p>
+<p><b>Описание:</b> <%= course.description %></p>
+
+<a href="/courses">Назад к списку</a>
+<a href="/courses/<%= course.id %>/edit" class="btn btn-edit">Редактировать</a>
+
+<form action="/courses/<%= course.id %>/delete" method="POST"
+      onsubmit="return confirm('Удалить этот курс?')">
+    <button type="submit" class="btn btn-delete">Удалить</button>
+</form>
+
+<%- include('../partials/footer') %>

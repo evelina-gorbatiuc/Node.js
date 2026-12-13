@@ -1,0 +1,189 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+    color: #222;
+}
+
+nav {
+    background: #2c3e50;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav .app-name {
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    margin-right: auto;
+}
+
+nav a {
+    color: #ecf0f1;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+    min-height: 70vh;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    background: #7f8c8d;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn-add {
+    background: #27ae60;
+    margin-bottom: 20px;
+}
+
+.btn-view {
+    background: #2980b9;
+}
+
+.btn-edit {
+    background: #f39c12;
+}
+
+.btn-delete {
+    background: #c0392b;
+}
+
+/* Поиск и фильтр */
+.filter-form {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filter-form input[type="text"] {
+    flex: 1;
+}
+
+/* Таблица */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #ecf0f1;
+}
+
+tr:hover td {
+    background: #f9f9f9;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.empty {
+    padding: 20px;
+    background: #fff;
+    text-align: center;
+    color: #777;
+}
+
+/* Формы */
+form label {
+    display: block;
+    margin: 12px 0 4px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.filter-form select {
+    width: auto;
+}
+
+form button.btn,
+form a.btn {
+    margin-top: 15px;
+}
+
+/* Ошибки валидации */
+.errors {
+    background: #fdecea;
+    border: 1px solid #c0392b;
+    color: #c0392b;
+    padding: 10px 20px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+/* Страница курса */
+.course-details p {
+    background: #fff;
+    padding: 10px 15px;
+    border-radius: 4px;
+}
+
+main > p {
+    margin: 8px 0;
+}
+
+/* Подвал */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #2c3e50;
+    color: #ecf0f1;
+}
+
+footer p {
+    margin: 0;
+}

@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+    <h1>Регистрация</h1>
+
+    <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+        <div class="alert alert-danger">
+            <ul>
+                <% errors.forEach(function(err) { %>
+                    <li><%= err %></li>
+                <% }) %>
+            </ul>
+        </div>
+    <% } %>
+
+    <form method="POST" action="/register">
+        <div class="form-group">
+            <label>Имя</label>
+            <input type="text" name="name" value="<%= typeof old !== 'undefined' && old.name ? old.name : '' %>" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" value="<%= typeof old !== 'undefined' && old.email ? old.email : '' %>" required>
+        </div>
+
+        <div class="form-group">
+            <label>Пароль</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <div class="form-group">
+            <label>Подтверждение пароля</label>
+            <input type="password" name="passwordConfirm" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+        <a href="/login">Уже есть аккаунт? Войти</a>
+    </form>
+</div>
+
+<%- include('../partials/footer') %>
