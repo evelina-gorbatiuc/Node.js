@@ -14,7 +14,6 @@ nodejs-labs/
 ├── lab03-ejs-courses/          # Express + EJS (курсы, CRUD)
 ├── lab04-sequelize-postgres/   # Express + Sequelize + PostgreSQL
 ├── lab05-auth/                 # Аутентификация (сессии + bcrypt)
-└── vet-clinic/                 # Индивидуальная работа — ветклиника
 ```
 
 ---
